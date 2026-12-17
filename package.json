@@ -1,0 +1,9 @@
+{
+  "name": "nighters-cyber-academy",
+  "version": "1.0.0",
+  "description": "Nighters Cyber Academy - red team training ground",
+  "main": "server.js",
+  "scripts": { "start": "node --no-warnings server.js" },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "express": "^4.19.2" }
+}

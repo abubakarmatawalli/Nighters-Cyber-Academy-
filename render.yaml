@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: nighters-cyber-academy
+    runtime: node
+    plan: starter            # needs a paid plan for the persistent disk below (free plan loses data on redeploy)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        sync: false          # you type this in the Render dashboard
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: academy-data
+      mountPath: /var/data
+      sizeGB: 1
